@@ -567,6 +567,12 @@ document.addEventListener("click",function(e){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   escolher(null,null,/p=lider/.test(h)?"lider":"vendedor");
 },true);
+function travaRota(){var h=location.hash;if(!/^#(curso|cursos|aula|comece|trilha|trilhas|material|materiais|prompt|prompts|ebooks|aovivo|certificados|agenda|item|fase)/.test(h))return;
+  try{if(typeof pode==="function"&&pode("vendedor"))return;}catch(x){}
+  history.replaceState(null,"","#inicio");if(typeof render==="function")render();
+  setTimeout(function(){escolher(null,null,"vendedor")},50);}
+window.addEventListener("hashchange",travaRota,true);
+window.addEventListener("load",travaRota);
 </script><script>
 const MOD=[
 ["m0","O básico do vendedor","Fase 1","gratis",[[1,"O que é vender e qual é o seu papel","Vender é ajudar o cliente a decidir. A diferença entre tirador de pedido e vendedor consultivo.","Frase \"meu trabalho é…\" e como sou medido","A IA escreve sua frase de trabalho e mostra atitudes de tirador de pedido no seu mercado"],[2,"Postura e posicionamento","Tom de especialista que ajuda, sem pedir favor e sem prometer o que não controla.","Frases que vou parar de usar","A IA marca nas suas mensagens o que soa inseguro e reescreve"],[3,"Como se apresentar","Apresentação de 30 segundos para mensagem, áudio, ligação e reunião.","Apresentação em 4 formatos","A IA adapta sua apresentação para cada canal"],[4,"WhatsApp e perfil profissional","Etiquetas, mensagens rápidas e ausência do WhatsApp Business.","Perfil antes e depois e 5 mensagens rápidas","A IA escreve recado, etiquetas do funil e a bio"]]],
