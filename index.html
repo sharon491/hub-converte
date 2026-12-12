@@ -558,6 +558,16 @@ body{font-family:Inter,system-ui,sans-serif;font-weight:400}
 <div id="app"></div>
 <div class="ov" id="ov" hidden><div class="modal" id="modal"></div></div>
 <script>
+/* Quem nao e assinante: qualquer clique em curso, aula, trilha ou passo abre o pop-up de assinatura e depois o checkout */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a");if(!a||a.closest("#modal"))return;
+  var h=a.getAttribute("href")||"";
+  if(!/^#(curso|cursos|aula|comece|trilha|trilhas|material|materiais|prompt|prompts|ebooks|aovivo|certificados|assinar|agenda|item|fase)/.test(h))return;
+  try{if(typeof pode==="function"&&pode("vendedor"))return;}catch(x){}
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  escolher(null,null,/p=lider/.test(h)?"lider":"vendedor");
+},true);
+</script><script>
 const MOD=[
 ["m0","O básico do vendedor","Fase 1","gratis",[[1,"O que é vender e qual é o seu papel","Vender é ajudar o cliente a decidir. A diferença entre tirador de pedido e vendedor consultivo.","Frase \"meu trabalho é…\" e como sou medido","A IA escreve sua frase de trabalho e mostra atitudes de tirador de pedido no seu mercado"],[2,"Postura e posicionamento","Tom de especialista que ajuda, sem pedir favor e sem prometer o que não controla.","Frases que vou parar de usar","A IA marca nas suas mensagens o que soa inseguro e reescreve"],[3,"Como se apresentar","Apresentação de 30 segundos para mensagem, áudio, ligação e reunião.","Apresentação em 4 formatos","A IA adapta sua apresentação para cada canal"],[4,"WhatsApp e perfil profissional","Etiquetas, mensagens rápidas e ausência do WhatsApp Business.","Perfil antes e depois e 5 mensagens rápidas","A IA escreve recado, etiquetas do funil e a bio"]]],
 ["m1","Como funciona a área comercial","Fase 1","vendedor",[[5,"Funil, funções e os números que importam","SDR, closer, CS e gestor, as etapas do funil e as taxas que mostram onde a venda se perde.","Placar do vendedor","Cola seus números no Claude e descobre onde mais perde venda"],[6,"CRM e rotina do top performer","Blocos de prospecção, follow-up e reunião, sem deixar lead esquecido.","Agenda do dia e da semana","O Claude monta sua agenda a partir da meta e dos leads em aberto"]]],
